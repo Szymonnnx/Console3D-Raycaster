@@ -1,21 +1,51 @@
 #include <iostream>
+#include <conio.h> 
 #include "Map.h"
 #include "Player.h"
+#include "Renderer.h"
 
 int main() {
+    int screenWidth = 120;
+    int screenHeight = 40;
+
     Map gameMap;
-    Player player(2.5, 2.5);
+    Player player(2.5, 2.5); 
+    Renderer renderer(screenWidth, screenHeight);
 
-    std::cout << "=======================================\n";
-    std::cout << "  Console 3D Raycaster - Skeleton Test \n";
-    std::cout << "=======================================\n\n";
+    bool running = true;
 
-    std::cout << "Player initialized at position: (" << player.getX() << ", " << player.getY() << ")\n";
-    std::cout << "Player Field of View (FOV): " << player.getFov() << " radians\n\n";
+    std::cout << "Controls: W/S - Move, A/D - Rotate, Q - Quit\n";
+    std::cout << "Press any key to start the engine...";
+    _getch(); 
 
-    std::cout << "Printing 2D Map Layout:\n";
-    gameMap.print2D();
+    while (running) {
 
-    std::cout << "\n[SUCCESS] Engine backbone compiled and running fine!\n";
+        renderer.render(player, gameMap);
+
+
+        if (_kbhit()) {
+            char key = _getch();
+
+            switch (key) {
+                case 'w': case 'W':
+                    player.move(0.2, gameMap); 
+                    break;
+                case 's': case 'S':
+                    player.move(-0.2, gameMap); 
+                    break;
+                case 'a': case 'A':
+                    player.rotate(-0.1); 
+                    break;
+                case 'd': case 'D':
+                    player.rotate(0.1); 
+                    break;
+                case 'q': case 'Q':
+                    running = false; 
+                    break;
+            }
+        }
+    }
+
+    std::cout << "\nEngine closed gracefully. Thank you for playing!\n";
     return 0;
 }
