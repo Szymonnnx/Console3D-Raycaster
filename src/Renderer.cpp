@@ -12,11 +12,10 @@ void Renderer::render(const Player& player, const Map& gameMap) {
 
     double fov = player.getFov();
     double playerAngle = player.getAngle();
-    double maxDepth = 16.0; // Maksymalna odległość wzroku gracza
+    double maxDepth = 16.0;
 
 
     for (int x = 0; x < screenWidth; x++) {
-        // Obliczamy kąt pojedynczego promienia dla danej kolumny
         double rayAngle = (playerAngle - fov / 2.0) + (static_cast<double>(x) / static_cast<double>(screenWidth)) * fov;
 
         double distanceToWall = 0.0;
@@ -28,12 +27,11 @@ void Renderer::render(const Player& player, const Map& gameMap) {
 
 
         while (!hitWall && distanceToWall < maxDepth) {
-            distanceToWall += 0.05; // Krok promienia
+            distanceToWall += 0.05;
 
             double testX = player.getX() + eyeX * distanceToWall;
             double testY = player.getY() + eyeY * distanceToWall;
 
-            // Sprawdzamy czy promień uderzył w ścianę na mapie
             if (gameMap.isWall(testX, testY)) {
                 hitWall = true;
             }
@@ -49,15 +47,14 @@ void Renderer::render(const Player& player, const Map& gameMap) {
 
         for (int y = 0; y < screenHeight; y++) {
             if (y < ceiling) {
-                screen[y * screenWidth + x] = ' '; // Sufit
+                screen[y * screenWidth + x] = ' ';
             } 
             else if (y >= ceiling && y <= floor) {
-                // Dobieramy znak ASCII w zależności od odległości (Cieniowanie)
-                if (correctedDistance <= maxDepth / 4.0)      screen[y * screenWidth + x] = '#'; // Bardzo blisko
-                else if (correctedDistance < maxDepth / 2.5)  screen[y * screenWidth + x] = 'X'; // Blisko
-                else if (correctedDistance < maxDepth / 1.8)  screen[y * screenWidth + x] = 'x'; // Średnio
-                else if (correctedDistance < maxDepth / 1.3)  screen[y * screenWidth + x] = '.'; // Daleko
-                else                                          screen[y * screenWidth + x] = ' '; // Bardzo daleko
+                if (correctedDistance <= maxDepth / 4.0)      screen[y * screenWidth + x] = '#'; 
+                else if (correctedDistance < maxDepth / 2.5)  screen[y * screenWidth + x] = 'X';
+                else if (correctedDistance < maxDepth / 1.8)  screen[y * screenWidth + x] = 'x';
+                else if (correctedDistance < maxDepth / 1.3)  screen[y * screenWidth + x] = '.';
+                else                                          screen[y * screenWidth + x] = ' ';
             } 
             else {
 
